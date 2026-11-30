@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limites d'échelle des champs de type shot-noise — Lilian THÉBAUD</title>
+    
+    <!-- CSS Général du site -->
+    <link rel="stylesheet" href="style_css/style.css">
+    <link rel="stylesheet" href="style_css/style_memoire.css">
+    
+    <!-- MathJax pour les formules LaTeX -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div class="logo"><a href="index.html">Lilian THÉBAUD</a></div>
+            
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="menu-btn">&#9776;</label>
+    
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="parcours.html">Mon parcours</a></li>
+                <li><a href="recherche.html" class="active">Recherche</a></li>
+                <li><a href="agregation.html">Agrégation</a></li>
+                <li><a href="files/CV.pdf" target="_blank">CV (PDF)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <nav class="back-nav">
+            <a href="recherche.html" class="back-btn">&larr; Retour aux résultats de recherche</a>
+        </nav>
+
+        <!-- En-tête de la fiche -->
+        <div class="memo-box memo-title-box">
+            <h1>Limites d'échelle des champs de type shot-noise associés à un processus ponctuel de Poisson homogène</h1>
+            <div class="memo-meta">
+                <p><strong>Auteur :</strong> Lilian THÉBAUD</p>
+                <p><strong>Encadrement :</strong> Hermine BIERMÉ &amp; Olivier DURIEU</p>
+                <p><strong>Diplôme :</strong> Master 2 Mathématiques (Université de Tours, 2025–2026)</p>
+            </div>
+        </div>
+
+        <!-- Résumé -->
+        <div class="memo-box">
+            <h2>Résumé du projet</h2>
+            <p>
+                Ce travail de mémoire porte sur l'analyse asymptotique et l'étude des <strong>limites d'échelle de champs aléatoires de type shot-noise</strong>. Ces champs modélisent l'accumulation d'impulsions aléatoires réparties dans l'espace.
+            </p>
+            <p>
+                Pour une intensité \(\lambda > 0\), le champ shot-noise \(I_\lambda(z)\) est défini pour tout \(z \in \mathbb{R}^d\) par :
+                \[
+                I_\lambda(z) = \sum_{n=1}^{+\infty} Y_n \, l(z - X_n)
+                \]
+                où \(\Phi_\lambda = \{X_n\}_{n \ge 1}\) est un processus ponctuel de Poisson homogène sur \(\mathbb{R}^d\) d'intensité \(\lambda\), \((Y_n)_{n \ge 1}\) est une suite de variables aléatoires réelles indépendantes et identiquement distribuées (i.i.d.), indépendantes de \(\Phi_\lambda\), et \(l : \mathbb{R}^d \to \mathbb{R}\) est une fonction de réponse déterministe mesurable.
+            </p>
+            <p>
+                L'objectif principal est de déterminer le comportement asymptotique du champ centré et normalisé :
+                \[
+                \tilde{I}_{\lambda}(z) = \frac{I_\lambda(z) - \mathbb{E}[I_\lambda(z)]}{g(\lambda)}
+                \]
+                lorsque l'intensité \(\lambda\) tend vers l'infini, selon les propriétés d'intégrabilité de la fonction kernel \(l\) et la loi des amplitudes \(Y_n\).
+            </p>
+        </div>
+
+        <!-- Résultats -->
+        <div class="memo-box">
+            <h2>Principaux résultats</h2>
+            <ol>
+                <li>
+                    Théorie de Karamata &amp; Variation Régulière
+                    <ul>
+                        <li>Étude approfondie des fonctions à variation lente et régulière (théorèmes de convergence uniforme, de caractérisation, de représentation de Karamata et inégalité de Potter).</li>
+                        <li>Utilisation du concept d'<strong>inverse asymptotique</strong> pour déterminer les bornes et échelles de normalisation adaptées.</li>
+                    </ul>
+                </li>
+                <li>
+                    Régime Gaussien (Second moment fini : \(\mathbb{E}[Y_1^2] < \infty\))
+                    <ul>
+                        <li>Preuve de la convergence en loi (au sens des distributions de dimension finie) vers un <strong>champ aléatoire gaussien centré</strong> sous une normalisation en \(g(\lambda) = \sqrt{\lambda}\).</li>
+                        <li>Démonstration détaillée par deux méthodes indépendantes : via la <strong>transformée de Laplace</strong> et via la <strong>fonction caractéristique</strong>.</li>
+                    </ul>
+                </li>
+                <li>
+                    Régime \(\alpha\)-Stable (Amplitudes à variation régulière : \(\alpha \in (1,2)\))
+                    <ul>
+                        <li>Étude du cas où les amplitudes présentent des queues lourdes (\(\mathbb{E}[Y_1^2] = +\infty\)) avec une queue de distribution \(\overline{F_Y}\) à variation régulière d'indice \(\alpha\).</li>
+                        <li>Démonstration de la convergence finie-dimensionnelle vers un <strong>champ aléatoire \(\alpha\)-stable</strong> en utilisant l'inverse asymptotique de \(1/\overline{F_Y}\) pour la normalisation \(g(\lambda)\).</li>
+                    </ul>
+                </li>
+                <li>
+                    Simulations Numériques
+                    <ul>
+                        <li>Implémentation en Python de simulations spatiales permettant de visualiser et d'illustrer la transition entre le régime gaussien et le régime stable non gaussien.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Galerie -->
+        <div class="memo-box">
+            <h2>Simulations &amp; Illustrations</h2>
+            <p>Aperçu des simulations stochastiques développées en Python pour observer les transitions de régimes :</p>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="images/simu-gaussien.png" alt="Simulation champ Gaussien">
+                    <div class="caption">
+                        <strong>Régime Gaussien :</strong> Simulation spatiale du champ shot-noise sous normalisation \(g(\lambda) = \sqrt{\lambda}\).
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/simu-stable.png" alt="Simulation champ Alpha-stable">
+                    <div class="caption">
+                        <strong>Régime \(\alpha\)-Stable :</strong> Champ présentant des sauts d'amplitudes à queues lourdes (\(\alpha = 1.5\)).
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="images/karamata.png" alt="Convergence asymptotique">
+                    <div class="caption">
+                        <strong>Analyse Asymptotique :</strong> Illustration de l'inverse asymptotique de Karamata selon l'intensité \(\lambda\).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mots-clés -->
+        <div class="memo-box">
+            <h2>Mots-clés</h2>
+            <div class="tags-container">
+                <span class="tag-badge">Processus ponctuel de Poisson</span>
+                <span class="tag-badge">Champ shot-noise</span>
+                <span class="tag-badge">Limites d'échelle</span>
+                <span class="tag-badge">Théorie de Karamata</span>
+                <span class="tag-badge">Variation régulière</span>
+                <span class="tag-badge">Champ Gaussien</span>
+                <span class="tag-badge">Lois \(\alpha\)-stables</span>
+                <span class="tag-badge">Simulations stochastiques</span>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
