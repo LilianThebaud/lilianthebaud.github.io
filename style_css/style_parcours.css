@@ -32,7 +32,7 @@
     font-weight: bold;
     color: var(--accent-color);
     white-space: nowrap;
-    min-width: 110px;
+    min-width: 150px;
 }
 
 .timeline-item .content h3 {
