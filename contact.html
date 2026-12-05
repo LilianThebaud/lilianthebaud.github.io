@@ -42,27 +42,33 @@
             <div class="card">
                 <h2>Envoyer un message</h2>
                 <p>Remplissez ce formulaire pour m'écrire directement.</p>
-                <form class="contact-form" action="mailto:lilian.thebaud@univ-tours.fr" method="post" enctype="text/plain">
+                <form class="contact-form" action="https://formspree.io/f/VOTRE_ID" method="POST">
+                    <!-- Champ piège invisible pour les robots -->
+                    <div style="display: none;" aria-hidden="true">
+                        <label for="website">Ne pas remplir</label>
+                        <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
+                
                     <div class="form-group">
                         <label for="name">Nom et prénom</label>
-                        <input type="text" id="name" name="nom" placeholder="Votre nom" required>
+                        <input type="text" id="name" name="nom" maxlength="120" placeholder="Votre nom" required>
                     </div>
-
+                
                     <div class="form-group">
                         <label for="email">Adresse e-mail</label>
-                        <input type="email" id="email" name="email" placeholder="nom.prenom@exemple.fr" required>
+                        <input type="email" id="email" name="email" maxlength="160" placeholder="nom.prenom@exemple.fr" required>
                     </div>
-
+                
                     <div class="form-group">
                         <label for="subject">Objet</label>
-                        <input type="text" id="subject" name="sujet" placeholder="Recherche, séminaire, Agrégation..." required>
+                        <input type="text" id="subject" name="sujet" maxlength="180" placeholder="Recherche, séminaire, Agrégation..." required>
                     </div>
-
+                
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Votre message..." required></textarea>
+                        <textarea id="message" name="message" rows="5" maxlength="3000" placeholder="Votre message..." required></textarea>
                     </div>
-
+                
                     <button type="submit" class="btn contact-submit">Envoyer le message</button>
                 </form>
             </div>
