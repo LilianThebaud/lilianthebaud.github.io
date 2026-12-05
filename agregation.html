@@ -11,6 +11,31 @@
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
+
+<script>
+document.addEventListener("click", function (event) {
+    const btn = event.target.closest(".refs-toggle");
+    if (!btn) return;
+
+    const container = btn.closest(".lesson-refs");
+    const textSpan = btn.querySelector(".refs-text");
+    const fullText = container.dataset.full;
+
+    if (!container.dataset.compact) {
+        container.dataset.compact = textSpan.textContent;
+    }
+
+    const isExpanded = container.classList.toggle("expanded");
+    btn.setAttribute("aria-expanded", String(isExpanded));
+
+    if (isExpanded) {
+        btn.innerHTML = `<span class="refs-text">${fullText}</span>`;
+    } else {
+        btn.innerHTML = `<em>Réf : <span class="refs-text">${container.dataset.compact}</span></em>`;
+    }
+});
+</script>
+
 <body>
 
     <header>
@@ -70,7 +95,11 @@
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Groupe des nombres complexes de module 1. Racines de l’unité. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Tauvel; Isenmann, Pecatte ; Gourdon ; Grifone ; Jean-Pierre Ramis et André Warusfel</em></p>
+                <p class="lesson-refs" data-full="Réf : Tauvel ; Isenmann, Pecatte ; Gourdon ; Grifone ; Jean-Pierre Ramis et André Warusfel">
+                    <button type="button" class="refs-toggle" aria-expanded="false">
+                        <em>Réf : <span class="refs-text">T. I. G.</span></em>
+                    </button>
+                </p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 102_260512_235616.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_de_polygones.pdf" target="_blank">📝 Suite de polygones</a>
