@@ -158,7 +158,7 @@ footer {
 .profile-text h1 {
     font-size: 2.2rem;
     color: var(--primary-color);
-    margin-bottom: 5px;
+    margin-bottom: 50px;
 }
 
 .profile-text .subtitle {
