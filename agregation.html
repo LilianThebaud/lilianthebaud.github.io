@@ -12,65 +12,6 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
-<script>
-function getThreeInitials(fullText) {
-    if (!fullText) return "";
-
-    // Retire un éventuel préfixe "Réf :" ou "Réf. :" au début
-    const cleaned = fullText.replace(/^réf\.?\s*:\s*/i, "");
-
-    // Découpe par point-virgule et garde les 3 premières références non vides
-    const topThree = cleaned
-        .split(";")
-        .map(item => item.trim())
-        .filter(Boolean)
-        .slice(0, 3);
-
-    // Extrait la première lettre (y compris accentuée) de chaque référence
-    const initials = topThree
-        .map(item => {
-            const match = item.match(/\p{L}/u);
-            return match ? match[0].toUpperCase() : "";
-        })
-        .filter(Boolean);
-
-    return initials.join(", ");
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".lesson-refs").forEach(container => {
-        const fullText = container.dataset.full || "";
-        const initials = getThreeInitials(fullText);
-        container.dataset.compact = initials;
-
-        const textSpan = container.querySelector(".refs-text");
-        if (textSpan) {
-            textSpan.textContent = initials;
-        }
-    });
-});
-
-document.addEventListener("click", function (event) {
-    const btn = event.target.closest(".refs-toggle");
-    if (!btn) return;
-
-    const container = btn.closest(".lesson-refs");
-    const fullText = container.dataset.full || "";
-    const compactText = container.dataset.compact || "";
-
-    const isExpanded = container.classList.toggle("expanded");
-    btn.setAttribute("aria-expanded", String(isExpanded));
-
-    if (isExpanded) {
-        btn.innerHTML = `<span class="refs-text"></span>`;
-        btn.querySelector(".refs-text").textContent = fullText;
-    } else {
-        btn.innerHTML = `<em>Réf : <span class="refs-text"></span></em>`;
-        btn.querySelector(".refs-text").textContent = compactText;
-    }
-});
-</script>
-
 <body>
 
     <header>
@@ -130,11 +71,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Groupe des nombres complexes de module 1. Racines de l’unité. Applications.</h3>
-                <p class="lesson-refs" data-full="Réf : Tauvel ; Isenmann, Pecatte ; Gourdon ; Grifone ; Jean-Pierre Ramis et André Warusfel">
-                    <button type="button" class="refs-toggle" aria-expanded="false">
-                        <em>Réf : <span class="refs-text">T. I. G.</span></em>
-                    </button>
-                </p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 102_260512_235616.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_de_polygones.pdf" target="_blank">📝 Suite de polygones</a>
@@ -149,7 +85,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Conjugaison dans un groupe. Exemples de sous-groupes distingués et de groupes quotients. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Jean Etienne Rombaldi ; Grégory Berhuy ; Caldero ; Gourdon ; Félix Ulmer</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 103.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Simplicité_du_groupe_Alterné.pdf" target="_blank">📝 Simplicité du groupe Alterné</a>
@@ -165,7 +100,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Groupe des permutations d'un ensemble fini. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Jean Etienne Rombabaldi ; Berhuy</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 105.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Decomposition_d_une_permutation_en_produit_de_cycles.pdf" target="_blank">📝 Générateurs de Sn</a>
@@ -180,7 +114,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Groupe linéaire d'un espace vectoriel de dimension finie E, sous-groupes de GL(E). Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 106.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Décomposition_polaire.pdf" target="_blank">📝 Décomposition polaire</a>
@@ -195,7 +128,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Exemples de parties génératrices d'un groupe. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Personne</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 108.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/O_E_est_engendré_par_les_réflexions.pdf" target="_blank">📝 Générateurs de O(E)</a>
@@ -210,7 +142,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Anneaux Z/nZ. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 120.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_des_restes_Chinois.pdf" target="_blank">📝 Théorème chinois et applications</a>
@@ -225,7 +156,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Nombres premiers. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 121.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Lemme_de_Gauss_et_critère_d_Eisenstein.pdf" target="_blank">📝 Critère d'Eisenstein + application à l'irréductibilité de $\Phi_p$</a>
@@ -240,7 +170,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Anneaux principaux. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Personne</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 122.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_des_restes_Chinois.pdf" target="_blank">📝 Théorème chinois et applications</a>
@@ -255,7 +184,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Extensions de corps. Exemples et applications</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 125.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Lemme_de_Gauss_et_critère_d_Eisenstein.pdf" target="_blank">📝 Critère d'Eisenstein + application à l'irréductibilité de $\Phi_p$</a>
@@ -270,7 +198,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Polynômes irréductibles à une indéterminée. Corps de rupture. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 141.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Lemme_de_Gauss_et_critère_d_Eisenstein.pdf" target="_blank">📝 Critère d'Eisenstein + application à l'irréductibilité de $\Phi_p$</a>
@@ -285,7 +212,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>PGCD et PPCM, algorithmes de calcul. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 142.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Lemme_de_Gauss_et_critère_d_Eisenstein.pdf" target="_blank">📝 Critère d'Eisenstein + application à l'irréductibilité de $\Phi_p$</a>
@@ -300,7 +226,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Dimension d'un espace vectoriel (on se limitera au cas de la dimension finie). Rang. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 148.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Trigonalisation_simultanée.pdf" target="_blank">📝 Co-trigonalisation d'une famille finie d'endomorphismes</a>
@@ -315,7 +240,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Déterminant. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 149.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/GLn_C_est_dense_ouvert_et_connexe_dans_Mn_R_.pdf" target="_blank">📝 GLn(C) est dense, ouvert et connexe</a>
@@ -330,7 +254,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Polynômes d'endomorphisme en dimension finie. Réduction d'un endomorphisme en dimension finie. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 150.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Décomposition_de_Dunford_et_exponentielle_de_matrices.pdf" target="_blank">📝 Décomposition de Dunford</a>
@@ -345,7 +268,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Sous-espaces stables par un endomorphisme ou une famille d'endomorphismes d'un espace vectoriel de dimension finie. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian jour J</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 151.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Trigonalisation_simultanée.pdf" target="_blank">📝 Co-trigonalisation d'une famille finie d'endomorphismes</a>
@@ -360,7 +282,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Endomorphismes diagonalisables en dimension finie</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 152.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Décomposition_de_Dunford_et_exponentielle_de_matrices.pdf" target="_blank">📝 Décomposition de Dunford</a>
@@ -376,7 +297,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Valeurs propres, vecteurs propres. Calculs exacts ou approchés d'éléments propres. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 153.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_de_polygones.pdf" target="_blank">📝 Suite de polygones</a>
@@ -391,7 +311,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Exponentielle de matrices. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 155.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Différentiabilité_de_l_exponentielle_de_matrice.pdf" target="_blank">📝 Différentiabilité de l'exponentielle de matrices</a>
@@ -406,7 +325,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Endomorphismes trigonalisables. Endomorphismes nilpotents.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 156.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Trigonalisation_simultanée.pdf" target="_blank">📝 Co-trigonalisation d'une famille finie d'endomorphismes</a>
@@ -421,7 +339,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Matrices symétriques réelles, matrices hermitiennes.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 157.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Décomposition_polaire.pdf" target="_blank">📝 Décomposition polaire</a>
@@ -436,7 +353,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Endomorphismes remarquables d'un espace vectoriel euclidien (de dimension finie).</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 158.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_spectral-1.pdf" target="_blank">📝 Théorème spectral</a>
@@ -451,7 +367,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Formes linéaires et dualité en dimension finie. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 159-1.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Isomorphisme_entre_l_espace_des_matrices_et_son_dual.pdf)" target="_blank">📝 Dual de Mn(K)</a>
@@ -467,7 +382,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Formes quadratiques sur un espace vectoriel de dimension finie. Orthogonalité. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian et Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 170.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/La_forme_quadratique_Tr_M_2__sur_Mn_R_.pdf" target="_blank">📝 Etude de la forme quadratique tr(M^2)</a>
@@ -482,7 +396,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Formes quadratiques réelles. Coniques. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Personne</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 171.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/La_forme_quadratique_Tr_M_2__sur_Mn_R_.pdf" target="_blank">📝 Etude de la forme quadratique tr(M^2)</a>
@@ -497,7 +410,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Convexité dans Rn. Applications en algèbre et en géométrie.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 181.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Gauss_Lucas.pdf" target="_blank">📝 Théorème de Gauss-Lucas</a>
@@ -512,7 +424,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge algebre">Algèbre</span>
                 </div>
                 <h3>Méthodes combinatoires, problèmes de dénombrement.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Algebre/Leçon 190.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Les_nombres_de_Bell.pdf" target="_blank">📝 Nombres de Bell</a>
@@ -527,7 +438,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Espaces de fonctions. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 201.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Weierstrass__preuve_probabiliste.pdf" target="_blank">📝 Théorème de Weierstrass (par les probabilités)</a>
@@ -542,7 +452,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Utilisation de la notion de compacité.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 203.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Riesz.pdf" target="_blank">📝 Le théorème de Riesz</a>
@@ -557,7 +466,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Espaces complets. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 205.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Projection_orthogonale_sur_un_convexe_fermé.pdf" target="_blank">📝 Projection sur un convexe fermé</a>
@@ -572,7 +480,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Exemples d'utilisation de la notion de dimension finie en analyse.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 206.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Riesz.pdf" target="_blank">📝 Le théorème de Riesz</a>
@@ -587,7 +494,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Espaces vectoriels normés, applications linéaires continues. Exemples.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 208.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Riesz.pdf" target="_blank">📝 Le théorème de Riesz</a>
@@ -602,7 +508,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Approximation d'une fonction par des fonctions régulières. Exemples d'applications.</h3>
-                <p class="lesson-refs"><em>Réf : Pas de plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 209.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Fonctions_de_Hermite.pdf" target="_blank">📝 Polynômes et fonctions de Hermite</a>
@@ -617,7 +522,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Espaces de Hilbert. Exemples d'applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 213.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Fonctions_de_Hermite.pdf" target="_blank">📝 Polynômes et fonctions de Hermite</a>
@@ -632,7 +536,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Applications différentiables définies sur un ouvert de Rn. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 215.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Différentiabilité_de_l_exponentielle_de_matrice.pdf" target="_blank">📝 Différentiabilité de l'exponentielle de matrices</a>
@@ -647,7 +550,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Formules de Taylor. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 218.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_définies_par_récurrence.pdf" target="_blank">📝 Etude de suites définies par récurrence</a>
@@ -662,7 +564,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Extremums : existence, caractérisation, recherche. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 219.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Méthode_de_Newton.pdf" target="_blank">📝 Méthode de Newton</a>
@@ -678,7 +579,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Équations différentielles linéaires. Systèmes d'équations différentielles linéaires. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas Lilian jour J</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 221.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Équation_de_Bessel.pdf" target="_blank">📝 Equation de Bessel</a>
@@ -693,7 +593,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Suites réelles et complexes. Convergence, valeurs d'adhérence. Exemples et applications</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 223.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_définies_par_récurrence.pdf" target="_blank">📝 Etude de suites définies par récurrence</a>
@@ -708,7 +607,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Exemples de développements asymptotiques de suites et de fonctions.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 2224.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_définies_par_récurrence.pdf" target="_blank">📝 Etude de suites définies par récurrence</a>
@@ -723,7 +621,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Suites vectorielles et réelles définies par une relation de récurrence un+1=f(un). Exemples. Applications à la résolution approchée d'équations.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 226.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_définies_par_récurrence.pdf" target="_blank">📝 Etude de suites définies par récurrence</a>
@@ -739,7 +636,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Continuité, dérivabilité des fonctions réelles d'une variable réelle. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 228.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Méthode_de_Newton.pdf" target="_blank">📝 Méthode de Newton</a>
@@ -754,7 +650,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Fonctions monotones. Fonctions convexes. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 229.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Processus_de_Galton_Watson.pdf" target="_blank">📝 Processus de Galton-Watson (ou processus de branchement)</a>
@@ -769,7 +664,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Séries de nombres réels et complexes. Comportement des restes ou des sommes partielles des séries numériques. Exemples.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 230.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Suite_définies_par_récurrence.pdf" target="_blank">📝 Etude de suites définies par récurrence</a>
@@ -784,7 +678,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Fonctions et espaces de fonctions Lebesgue-intégrables.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 234.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Fonctions_de_Hermite.pdf" target="_blank">📝 Polynômes et fonctions de Hermite</a>
@@ -799,7 +692,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Problèmes d'interversion de symboles en analyse.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 235.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Intégrale_de_Dirichlet.pdf" target="_blank">📝 Intégrale de Dirichlet</a>
@@ -814,7 +706,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Illustrer par des exemples quelques méthodes de calcul d'intégrales de fonctions d'une ou plusieurs variables.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 236.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Intégrale_de_Dirichlet.pdf" target="_blank">📝 Intégrale de Dirichlet</a>
@@ -829,7 +720,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Fonctions définies par une intégrale dépendant d'un paramètre. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 239.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Intégrale_de_Dirichlet.pdf" target="_blank">📝 Intégrale de Dirichlet</a>
@@ -844,7 +734,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Suites et séries de fonctions. Exemples et contre-exemples</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 241.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Les_nombres_de_Bell.pdf" target="_blank">📝 Nombres de Bell</a>
@@ -859,7 +748,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Séries entières, propriétés de la somme. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 243.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Les_nombres_de_Bell.pdf" target="_blank">📝 Nombres de Bell</a>
@@ -874,7 +762,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Fonctions holomorphes et méromorphes sur un ouvert de C. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Meta plan</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 245.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Fonction_carctéristique_de_la_loi_de_Cauchy.pdf" target="_blank">📝 Fonction caractéristique de Cauchy</a>
@@ -889,7 +776,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Séries de Fourier. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Thomas</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 246.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Calcume_de_Zeta_de_2k.pdf" target="_blank">📝 Expression des zeta (2k)</a>
@@ -904,7 +790,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Transformation de Fourier. Applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 250.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Fonction_carctéristique_de_la_loi_de_Cauchy.pdf" target="_blank">📝 Fonction caractéristique de Cauchy</a>
@@ -919,7 +804,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Utilisation de la notion de convexité en analyse.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 253.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Projection_orthogonale_sur_un_convexe_fermé.pdf" target="_blank">📝 Projection sur un convexe fermé</a>
@@ -934,7 +818,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Loi d'une variable aléatoire : caractérisations, exemples, applications.</h3>
-                <p class="lesson-refs"><em>Réf : Non spécifiée</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 261.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Théorème_de_Dini__2ème__et_Glivenko_Cantelli.pdf" target="_blank">📝 Théorèmes de Dini et application au théorème de Glivenko-Cantelli</a>
@@ -949,7 +832,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Convergences d'une suite de variables aléatoires. Théorèmes limite. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 262.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Formule_de_Stirling_version_2.pdf" target="_blank">📝 Formule de Stirling (par le théorème central limite)</a>
@@ -964,7 +846,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Variables aléatoires discrètes. Exemples et applications.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 264.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Processus_de_Galton_Watson.pdf" target="_blank">📝 Processus de Galton-Watson (ou processus de branchement)</a>
@@ -979,7 +860,6 @@ document.addEventListener("click", function (event) {
                     <span class="badge analyse">Analyse</span>
                 </div>
                 <h3>Utilisation de la notion d'indépendance en probabilités.</h3>
-                <p class="lesson-refs"><em>Réf : Lilian</em></p>
                 <div class="lesson-links">
                     <a href="pdf/Analyse/Leçon 266.pdf" target="_blank">📄 Plan </a>
                     <a href="pdf/Dev/Formule_de_Stirling_version_2.pdf" target="_blank">📝 Formule de Stirling (par le théorème central limite)</a>
