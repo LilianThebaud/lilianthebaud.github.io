@@ -19,6 +19,11 @@ body {
     line-height: 1.6;
     color: var(--text-color);
     background-color: var(--bg-color);
+
+    /* Mise en page en colonne pour coller le footer en bas */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .container {
@@ -38,6 +43,7 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 .logo a {
@@ -66,6 +72,7 @@ nav {
 
 /* Main Section */
 main {
+    flex: 1; /* Absorbe l'espace vide pour pousser le footer en bas */
     padding: 40px 0;
 }
 
@@ -139,7 +146,6 @@ footer {
     margin-bottom: 40px;
 }
 
-
 .profile-photo img {
     width: 170px;
     height: 170px;
@@ -174,28 +180,14 @@ footer {
         text-align: center;
         gap: 20px;
     }
-    
+
     .profile-photo img {
         width: 130px;
         height: 130px;
     }
 }
 
-
-
-
-
-
-
-
-/* Navigation de base */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-}
-
+/* Menu burger / sidebar */
 #menu-toggle, .menu-btn {
     display: none; /* Masqué sur grand écran */
 }
@@ -216,7 +208,7 @@ nav {
         flex-direction: column;
         justify-content: flex-start;
         align-items: center;
-        
+
         /* Positionnement en panneau latéral sur toute la hauteur */
         position: fixed;
         top: 0;
