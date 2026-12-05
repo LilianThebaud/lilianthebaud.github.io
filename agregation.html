@@ -13,25 +13,60 @@
 </head>
 
 <script>
+function getThreeInitials(fullText) {
+    if (!fullText) return "";
+
+    // Retire un éventuel préfixe "Réf :" ou "Réf. :" au début
+    const cleaned = fullText.replace(/^réf\.?\s*:\s*/i, "");
+
+    // Découpe par point-virgule et garde les 3 premières références non vides
+    const topThree = cleaned
+        .split(";")
+        .map(item => item.trim())
+        .filter(Boolean)
+        .slice(0, 3);
+
+    // Extrait la première lettre (y compris accentuée) de chaque référence
+    const initials = topThree
+        .map(item => {
+            const match = item.match(/\p{L}/u);
+            return match ? match[0].toUpperCase() : "";
+        })
+        .filter(Boolean);
+
+    return initials.join(", ");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".lesson-refs").forEach(container => {
+        const fullText = container.dataset.full || "";
+        const initials = getThreeInitials(fullText);
+        container.dataset.compact = initials;
+
+        const textSpan = container.querySelector(".refs-text");
+        if (textSpan) {
+            textSpan.textContent = initials;
+        }
+    });
+});
+
 document.addEventListener("click", function (event) {
     const btn = event.target.closest(".refs-toggle");
     if (!btn) return;
 
     const container = btn.closest(".lesson-refs");
-    const textSpan = btn.querySelector(".refs-text");
-    const fullText = container.dataset.full;
-
-    if (!container.dataset.compact) {
-        container.dataset.compact = textSpan.textContent;
-    }
+    const fullText = container.dataset.full || "";
+    const compactText = container.dataset.compact || "";
 
     const isExpanded = container.classList.toggle("expanded");
     btn.setAttribute("aria-expanded", String(isExpanded));
 
     if (isExpanded) {
-        btn.innerHTML = `<span class="refs-text">${fullText}</span>`;
+        btn.innerHTML = `<span class="refs-text"></span>`;
+        btn.querySelector(".refs-text").textContent = fullText;
     } else {
-        btn.innerHTML = `<em>Réf : <span class="refs-text">${container.dataset.compact}</span></em>`;
+        btn.innerHTML = `<em>Réf : <span class="refs-text"></span></em>`;
+        btn.querySelector(".refs-text").textContent = compactText;
     }
 });
 </script>
