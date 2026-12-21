@@ -1,102 +1,161 @@
-/* Style pour la page Recherche */
-.research-section {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border-color);
-    margin-bottom: 30px;
-}
+/* ==========================================================================
+   Page Recherche : thèmes, fiches projet, rubriques à venir
+   ========================================================================== */
 
-.research-section h2 {
-    color: var(--primary-color);
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--border-color);
-}
-
-.paper-card {
-    padding: 20px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    margin-bottom: 20px;
-    background-color: var(--bg-color);
-}
-
-.paper-card.highlight {
-    border-left: 4px solid var(--accent-color); /* Met en valeur la carte mémoire */
-    background-color: var(--card-bg);
-}
-
-.paper-card:last-child {
-    margin-bottom: 0;
-}
-
-.paper-header {
+.themes {
+    list-style: none;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 15px;
-    margin-bottom: 8px;
-}
-
-.paper-header h3 {
-    color: var(--primary-color);
-    font-size: 1.15rem;
-}
-
-.paper-header a {
-    text-decoration: none;
-    color: var(--primary-color);
-    font-size: 1.15rem;
-    transition: color 0.2s;
-}
-
-.paper-header a:hover, .paper-header a.active {
-    color: var(--accent-color);
-}
-
-.paper-date, .paper-status {
-    background-color: var(--accent-soft);
-    color: var(--accent-color);
-    font-size: 0.85rem;
-    font-weight: bold;
-    padding: 3px 10px;
-    border-radius: 12px;
-    white-space: nowrap;
-}
-
-.paper-authors {
-    font-size: 0.95rem;
-    color: var(--muted-color);
-    margin-bottom: 10px;
-}
-
-.paper-abstract {
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
-
-.paper-links {
-    display: flex;
-    gap: 15px;
     flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
 }
 
-.btn-link {
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: bold;
+.themes li {
     font-size: 0.9rem;
+    font-weight: 500;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 5px 14px;
 }
 
-.btn-link:hover {
-    text-decoration: underline;
+/* Fiche projet (thèse, mémoire) */
+.project {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 0.9rem;
+    color: var(--muted-color);
+}
+
+.project-badge {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+.project-badge-strong {
+    color: var(--on-accent);
+    background: var(--accent-color);
+}
+
+.project-title {
+    font-size: 1.85rem;
+    line-height: 1.2;
+    max-width: 820px;
+}
+
+.project-title-small {
+    font-size: 1.6rem;
+}
+
+.project-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-title a:hover {
+    color: var(--accent-color);
+}
+
+.project-people {
+    color: var(--text-soft);
+}
+
+.keywords {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.keywords li {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: 3px 11px;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 4px;
+}
+
+.project-actions .button {
+    padding: 10px 16px;
+    font-size: 0.95rem;
+}
+
+.project-actions .btn {
+    margin-top: 0;
+}
+
+.button-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.button-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Rubriques à venir */
+.upcoming {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.upcoming-card {
+    border: 1.5px dashed var(--border-strong);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+}
+
+.upcoming-card h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.upcoming-card p {
+    font-size: 0.94rem;
+    color: var(--muted-color);
 }
 
 @media (max-width: 600px) {
-    .paper-header {
-        flex-direction: column;
-        gap: 5px;
+    .project {
+        padding: 22px;
+    }
+
+    .project-title {
+        font-size: 1.45rem;
+    }
+
+    .project-title-small {
+        font-size: 1.3rem;
     }
 }
