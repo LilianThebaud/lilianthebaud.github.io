@@ -48,28 +48,78 @@
     </header>
 
     <main class="container">
-        <section class="hero">
-            <h1>Me contacter</h1>
-            <p class="subtitle">Questions sur mes travaux de recherche, collaborations, enseignement ou ressources d'Agrégation.</p>
+        <section class="page-title">
+            <h1>Contact</h1>
+            <p class="subtitle">Recherche, collaborations, enseignement ou ressources d'agrégation : n'hésitez pas à m'écrire.</p>
         </section>
 
-        <section class="card-grid">
-            <div class="card">
-                <h2>Adresse e-mail</h2>
-                <p>Pour toute prise de contact directe, vous pouvez m'écrire à l'adresse suivante :</p>
-                <p><a href="mailto:lilian.thebaud@univ-tours.fr" class="btn">lilian.thebaud@univ-tours.fr</a></p>
-            </div>
+        <div class="contact-layout">
+            <!-- E-mail -->
+            <section class="contact-main">
+                <span class="contact-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <h2>Par e-mail</h2>
+                <p class="contact-help">C'est le moyen le plus simple pour me joindre.</p>
+                <p class="contact-email"><a href="mailto:lilian.thebaud@univ-tours.fr">lilian.thebaud@univ-tours.fr</a></p>
+                <div class="contact-actions">
+                    <a href="mailto:lilian.thebaud@univ-tours.fr" class="button button-primary">Écrire un e-mail</a>
+                    <button type="button" class="button button-secondary" id="copy-email" data-email="lilian.thebaud@univ-tours.fr">Copier l'adresse</button>
+                    <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+                </div>
+            </section>
 
-            <div class="card">
-                <h2>Affiliation académique</h2>
-                <ul class="contact-details">
-                    <li><strong>Laboratoire :</strong> Institut Denis Poisson (IDP) — UMR 7013</li>
-                    <li><strong>Université :</strong> Université de Tours</li>
-                    <li><strong>Thématiques :</strong> Processus ponctuels de Poisson, géométrie stochastique, théorèmes limites</li>
-                </ul>
-            </div>
-        </section>
+            <!-- Affiliation et liens -->
+            <aside class="contact-side">
+                <section class="contact-card">
+                    <h2>Affiliation</h2>
+                    <dl class="contact-list">
+                        <div><dt>Laboratoire</dt><dd>Institut Denis Poisson (IDP), UMR 7013</dd></div>
+                        <div><dt>Université</dt><dd>Université de Tours</dd></div>
+                        <div><dt>École doctorale</dt><dd>MIPTIS</dd></div>
+                    </dl>
+                </section>
+
+                <section class="contact-card">
+                    <h2>Thématiques</h2>
+                    <ul class="contact-tags">
+                        <li>Processus ponctuels de Poisson</li>
+                        <li>Géométrie stochastique</li>
+                        <li>Théorèmes limites</li>
+                    </ul>
+                </section>
+
+                <section class="contact-card">
+                    <h2>Ailleurs</h2>
+                    <ul class="contact-links">
+                        <li><a href="https://theses.fr/s437131" target="_blank" rel="noopener">Ma thèse sur theses.fr <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="pdf/CV.pdf" target="_blank" rel="noopener">Mon CV (PDF)</a></li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
     </main>
+
+    <script>
+    /* Bouton « Copier l'adresse » */
+    (function () {
+        var btn = document.getElementById('copy-email');
+        var status = document.getElementById('copy-status');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+            var email = btn.getAttribute('data-email');
+            function done(ok) {
+                status.textContent = ok ? 'Adresse copiée' : 'Copie impossible : sélectionnez l\'adresse ci-dessus';
+                setTimeout(function () { status.textContent = ''; }, 3000);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+            } else {
+                done(false);
+            }
+        });
+    })();
+    </script>
 
     <footer>
         <div class="container">
