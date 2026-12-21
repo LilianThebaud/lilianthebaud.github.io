@@ -1,0 +1,520 @@
+/* ==========================================================================
+   Page Agrégation : liste compacte de leçons + vue développements
+   ========================================================================== */
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.page-title .subtitle {
+    margin-bottom: 6px;
+}
+
+
+/* Encadré option A */
+.option-a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-color);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.option-a-label {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Barre d'outils collante
+   -------------------------------------------------------------------------- */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-color);
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar input[type="search"] {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.toolbar input[type="search"]:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(46, 111, 64, 0.15);
+}
+
+.toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Bascule Leçons / Développements */
+.segmented {
+    display: inline-flex;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 3px;
+}
+
+.seg-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.seg-btn.active {
+    background: var(--accent-color);
+    color: var(--on-accent);
+}
+
+/* Filtres par domaine */
+.cat-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.cat-filters[hidden] {
+    display: none;
+}
+
+.chip-btn {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.chip-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.chip-btn.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.print-btn:hover {
+    border-color: var(--accent-color);
+}
+
+.print-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.result-count {
+    font-size: 0.85rem;
+    color: var(--muted-color);
+    margin: 10px 0 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Groupes et lignes de leçons
+   -------------------------------------------------------------------------- */
+.lesson-group {
+    margin-top: 18px;
+}
+
+.lesson-group h2 {
+    font-size: 1.15rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lesson-group h2 .count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--muted-color);
+    background: var(--border-color);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+.lesson-list,
+.dev-list {
+    list-style: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.lesson {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr auto;
+    gap: 14px;
+    align-items: start;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+    scroll-margin-top: 140px;
+    transition: background-color 0.4s;
+}
+
+.lesson:first-child {
+    border-top: none;
+}
+
+.lesson:hover {
+    background: var(--hover-bg);
+}
+
+.lesson.flash {
+    background: var(--flash-bg);
+}
+
+.lesson-num {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-color);
+    padding-top: 1px;
+}
+
+.lesson-title {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-color);
+}
+
+.dev-chips,
+.dev-lessons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.dev-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-color);
+    margin-right: 2px;
+}
+
+.dev-chip {
+    font-size: 0.84rem;
+    text-decoration: none;
+    color: var(--primary-color);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+.dev-chip:hover {
+    background: var(--chip-hover);
+}
+
+.plan-btn {
+    display: inline-block;
+    white-space: nowrap;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--on-accent);
+    background: var(--accent-color);
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+.plan-btn:hover {
+    background: var(--accent-dark);
+    color: var(--on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Vue développements
+   -------------------------------------------------------------------------- */
+.view-hint {
+    font-size: 0.9rem;
+    color: var(--muted-color);
+    margin: 6px 0 12px;
+}
+
+.dev {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.dev:first-child {
+    border-top: none;
+}
+
+.dev-title {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.dev-title:hover {
+    text-decoration: underline;
+}
+
+.lesson-chip {
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    color: var(--accent-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 1px 9px;
+}
+
+.lesson-chip:hover {
+    border-color: var(--accent-color);
+    background: var(--chip-bg);
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted-color);
+    padding: 30px 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Téléphone
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+    /* Sur téléphone la barre prendrait trop de place : elle défile avec la page */
+    .toolbar {
+        position: static;
+    }
+
+    .page-title h1 {
+        font-size: 1.5rem;
+    }
+
+    .lesson {
+        grid-template-columns: 2.6rem 1fr;
+        gap: 4px 10px;
+        padding: 12px;
+    }
+
+    .lesson-actions {
+        grid-column: 2;
+    }
+
+    .lesson-actions:empty {
+        display: none;
+    }
+
+    .lesson-actions .plan-btn {
+        margin-top: 6px;
+    }
+
+    .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .segmented {
+        display: flex;
+    }
+
+    .seg-btn {
+        flex: 1;
+        padding: 7px 4px;
+        font-size: 0.88rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Références bibliographiques
+   -------------------------------------------------------------------------- */
+.refs {
+    margin-top: 7px;
+    font-size: 0.82rem;
+    color: var(--muted-color);
+    line-height: 1.5;
+}
+
+.refs em,
+.book-title em {
+    font-style: italic;
+}
+
+.ref-author {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.ref-sep {
+    color: var(--border-strong);
+}
+
+.book {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.book:first-child {
+    border-top: none;
+}
+
+.book-title {
+    color: var(--text-color);
+}
+
+.book-devs {
+    margin-top: 6px;
+    font-size: 0.84rem;
+    color: var(--muted-color);
+}
+
+.view-hint a {
+    color: var(--accent-color);
+}
+
+/* --------------------------------------------------------------------------
+   Impression : la liste affichée (filtres compris), sans menus ni boutons
+   -------------------------------------------------------------------------- */
+@media print {
+    :root {
+        --primary-color: #000000;
+        --accent-color: #1E4D2B;
+        --text-color: #000000;
+        --muted-color: #333333;
+        --border-color: #BBBBBB;
+        --card-bg: #FFFFFF;
+        --bg-color: #FFFFFF;
+        --chip-bg: #FFFFFF;
+        --chip-border: #999999;
+        color-scheme: light;
+    }
+
+    @page {
+        margin: 14mm 12mm;
+    }
+
+    html,
+    body {
+        background: #FFFFFF !important;
+    }
+
+    body {
+        font-size: 10.5pt;
+    }
+
+    header,
+    footer,
+    .toolbar,
+    .option-a,
+    .stat-grid,
+    .view-hint,
+    .lesson-actions,
+    .empty {
+        display: none !important;
+    }
+
+    main,
+    main.container {
+        padding: 0;
+        max-width: none;
+    }
+
+    .page-title {
+        margin-bottom: 6mm;
+    }
+
+    .page-title h1 {
+        font-size: 18pt;
+    }
+
+    .lesson-list,
+    .dev-list {
+        border: none;
+        border-radius: 0;
+    }
+
+    .lesson {
+        grid-template-columns: 2.6rem 1fr;
+        padding: 6px 0;
+        break-inside: avoid;
+    }
+
+    .lesson.flash {
+        background: none;
+    }
+
+    .dev,
+    .book {
+        padding: 6px 0;
+        break-inside: avoid;
+    }
+
+    .lesson-group h2 {
+        break-after: avoid;
+    }
+
+    .dev-chip,
+    .lesson-chip {
+        color: #000000;
+    }
+
+    a {
+        text-decoration: none;
+    }
+}

@@ -1,0 +1,294 @@
+/* ==========================================================================
+   Page Mon parcours : chiffres clés, onglets et frise chronologique
+   ========================================================================== */
+
+.parcours-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.parcours-head .subtitle {
+    margin-bottom: 0;
+}
+
+/* Trois encadrés « en bref » */
+.key-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.key-fact {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.key-fact-label {
+    font-size: 0.82rem;
+    color: var(--muted-color);
+}
+
+.key-fact-value {
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.key-fact-accent {
+    color: var(--accent-color);
+}
+
+/* Onglets */
+.tabs {
+    display: inline-flex;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 24px;
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tab:hover {
+    color: var(--primary-color);
+}
+
+.tab.active {
+    background: var(--accent-color);
+    color: var(--on-accent);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+/* Sans script : pas d'onglets, les deux parties l'une sous l'autre avec leur titre */
+body:not(.tabs-ready) .tabs {
+    display: none;
+}
+
+body:not(.tabs-ready) .tab-panel {
+    margin-bottom: 40px;
+}
+
+.tab-panel-title {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+body.tabs-ready .tab-panel-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Frise chronologique */
+.timeline {
+    list-style: none;
+    position: relative;
+    padding-left: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: var(--chip-border);
+}
+
+.timeline-step {
+    position: relative;
+}
+
+.timeline-step::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 22px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: 4px solid var(--accent-color);
+}
+
+.timeline-step.current::before {
+    background: var(--accent-color);
+    border-color: var(--bg-color);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+.step-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.step-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.step-head h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.step-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    background: var(--bg-color);
+    border-radius: 999px;
+    padding: 2px 12px;
+    white-space: nowrap;
+}
+
+.current .step-date {
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+}
+
+.step-place {
+    margin-top: -4px;
+    font-size: 0.94rem;
+    color: var(--muted-color);
+}
+
+.step-link {
+    font-weight: 600;
+}
+
+.step-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.step-level {
+    min-width: 48px;
+    font-family: var(--font-title);
+}
+
+.mention {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 1px 8px;
+}
+
+.course-list {
+    list-style: none;
+    display: contents;
+}
+
+.course-list li {
+    font-size: 0.875rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 1px 8px;
+}
+
+.step-note {
+    font-size: 0.94rem;
+}
+
+/* Enseignement */
+.teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.teaching-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.teaching-meta {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+}
+
+.teaching-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.teaching-card p {
+    font-size: 0.94rem;
+    color: var(--muted-color);
+}
+
+@media (max-width: 600px) {
+    .timeline {
+        padding-left: 28px;
+    }
+
+    .timeline::before {
+        left: 6px;
+    }
+
+    .timeline-step::before {
+        left: -28px;
+        width: 16px;
+        height: 16px;
+        border-width: 3px;
+    }
+
+    .step-card {
+        padding: 18px;
+    }
+
+    .step-level {
+        min-width: 100%;
+    }
+}
