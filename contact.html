@@ -4,29 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact - Lilian THÉBAUD</title>
+    <meta name="description" content="Contacter Lilian Thébaud, doctorant en mathématiques à l'Université de Tours.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Lilian Thébaud">
+    <meta property="og:title" content="Contact - Lilian THÉBAUD">
+    <meta property="og:description" content="Contacter Lilian Thébaud, doctorant en mathématiques à l'Université de Tours.">
+    <meta property="og:url" content="https://lilianthebaud.github.io/contact.html">
+    <meta property="og:image" content="https://lilianthebaud.github.io/photo/apercu-partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lilian Thébaud, doctorant en mathématiques">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style_css/fonts.css">
     <link rel="stylesheet" href="style_css/style.css">
     <link rel="stylesheet" href="style_css/style_contact.css">
 
-    <!-- Support de LaTeX dans le navigateur via MathJax -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
     <header>
         <nav class="container">
-            <div class="logo"><a href="index.html">Lilian THÉBAUD</a></div>
+            <div class="logo"><a href="index.html"><span class="logo-badge" aria-hidden="true">LT</span>Lilian Thébaud</a></div>
 
-            <!-- Case à cocher masquée et bouton hamburger -->
+            <!-- Case à cocher masquée et bouton du menu mobile -->
             <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-btn">&#9776;</label>
+            <label for="menu-toggle" class="menu-btn" aria-label="Ouvrir le menu">&#9776;</label>
 
             <ul class="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="parcours.html">Mon parcours</a></li>
                 <li><a href="recherche.html">Recherche</a></li>
                 <li><a href="agregation.html">Agrégation</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
+                <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
             </ul>
         </nav>
     </header>
@@ -57,7 +73,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 - Lilian THÉBAUD | Hébergé sur GitHub Pages</p>
+            <p>&copy; 2026 Lilian Thébaud · Hébergé sur GitHub Pages</p>
         </div>
     </footer>
 

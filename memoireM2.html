@@ -6,27 +6,46 @@
     <title>Limites d'échelle des champs de type shot-noise — Lilian THÉBAUD</title>
     
     <!-- CSS Général du site -->
+    <meta name="description" content="Mémoire de Master 2 de Lilian Thébaud : limites d'échelle des champs shot-noise associés à un processus ponctuel de Poisson homogène.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Lilian Thébaud">
+    <meta property="og:title" content="Limites d'échelle des champs de type shot-noise — Lilian THÉBAUD">
+    <meta property="og:description" content="Mémoire de Master 2 de Lilian Thébaud : limites d'échelle des champs shot-noise associés à un processus ponctuel de Poisson homogène.">
+    <meta property="og:url" content="https://lilianthebaud.github.io/memoireM2.html">
+    <meta property="og:image" content="https://lilianthebaud.github.io/photo/apercu-partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lilian Thébaud, doctorant en mathématiques">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style_css/fonts.css">
     <link rel="stylesheet" href="style_css/style.css">
     <link rel="stylesheet" href="style_css/style_memoire.css">
     
     <!-- MathJax pour les formules LaTeX -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
     <header>
         <nav class="container">
-            <div class="logo"><a href="index.html">Lilian THÉBAUD</a></div>
-            
+            <div class="logo"><a href="index.html"><span class="logo-badge" aria-hidden="true">LT</span>Lilian Thébaud</a></div>
+
+            <!-- Case à cocher masquée et bouton du menu mobile -->
             <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-btn">&#9776;</label>
-    
+            <label for="menu-toggle" class="menu-btn" aria-label="Ouvrir le menu">&#9776;</label>
+
             <ul class="nav-links">
                 <li><a href="index.html">Accueil</a></li>
                 <li><a href="parcours.html">Mon parcours</a></li>
-                <li><a href="recherche.html" class="active">Recherche</a></li>
-                <li><a href="construction.html">Agrégation</a></li>
+                <li><a href="recherche.html" class="active" aria-current="page">Recherche</a></li>
+                <li><a href="agregation.html">Agrégation</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -35,15 +54,15 @@
     <main class="container">
 
         <nav class="back-nav">
-            <a href="recherche.html" class="back-btn">&larr; Retour aux résultats de recherche</a>
+            <a href="recherche.html" class="back-btn">&larr; Retour à la page Recherche</a>
         </nav>
 
         <!-- En-tête de la fiche -->
         <div class="memo-box memo-title-box">
             <h1>Limites d'échelle des champs de type shot-noise associés à un processus ponctuel de Poisson homogène</h1>
             <div class="memo-meta">
-                <p><strong>Auteur :</strong> Lilian THÉBAUD</p>
-                <p><strong>Encadrement :</strong> Hermine BIERMÉ &amp; Olivier DURIEU</p>
+                <p><strong>Auteur :</strong> Lilian Thébaud</p>
+                <p><strong>Encadrement :</strong> Hermine Biermé &amp; Olivier Durieu</p>
                 <p><strong>Diplôme :</strong> Master 2 Mathématiques (Université de Tours, 2025–2026)</p>
             </div>
         </div>
@@ -104,7 +123,7 @@
             </ol>
         </div>
 
-        <!-- Galerie -->
+        <!-- Galerie : à réactiver quand le dossier images/ sera ajouté
         <div class="memo-box">
             <h2>Simulations &amp; Illustrations</h2>
             <p>Aperçu des simulations stochastiques développées en Python pour observer les transitions de régimes :</p>
@@ -131,7 +150,8 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
+
 
         <!-- Mots-clés -->
         <div class="memo-box">
@@ -149,6 +169,12 @@
         </div>
 
     </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lilian Thébaud · Hébergé sur GitHub Pages</p>
+        </div>
+    </footer>
 
 </body>
 </html>

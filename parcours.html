@@ -3,7 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Parcours - Lilian THÉBAUD</title>
+    <title>Mon parcours - Lilian THÉBAUD</title>
+    <meta name="description" content="Parcours de Lilian Thébaud : formation, agrégation de mathématiques et enseignement à l'Université de Tours.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Lilian Thébaud">
+    <meta property="og:title" content="Mon parcours - Lilian THÉBAUD">
+    <meta property="og:description" content="Parcours de Lilian Thébaud : formation, agrégation de mathématiques et enseignement à l'Université de Tours.">
+    <meta property="og:url" content="https://lilianthebaud.github.io/parcours.html">
+    <meta property="og:image" content="https://lilianthebaud.github.io/photo/apercu-partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lilian Thébaud, doctorant en mathématiques">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style_css/fonts.css">
     <link rel="stylesheet" href="style_css/style.css">
     <link rel="stylesheet" href="style_css/style_parcours.css">
 </head>
@@ -11,90 +30,164 @@
 
     <header>
         <nav class="container">
-            <div class="logo"><a href="index.html">Lilian THÉBAUD</a></div>
+            <div class="logo"><a href="index.html"><span class="logo-badge" aria-hidden="true">LT</span>Lilian Thébaud</a></div>
 
-            <!-- Case à cocher et bouton pour le menu latéral mobile -->
+            <!-- Case à cocher masquée et bouton du menu mobile -->
             <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-btn">&#9776;</label>
+            <label for="menu-toggle" class="menu-btn" aria-label="Ouvrir le menu">&#9776;</label>
 
             <ul class="nav-links">
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="parcours.html">Mon parcours</a></li>
-                <li><a href="recherche.html" class="active">Recherche</a></li>
-                <li><a href="construction.html">Agrégation</a></li>
+                <li><a href="parcours.html" class="active" aria-current="page">Mon parcours</a></li>
+                <li><a href="recherche.html">Recherche</a></li>
+                <li><a href="agregation.html">Agrégation</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="container">
-        <section class="page-title">
-            <h1>Mon Parcours</h1>
-            <p class="subtitle">Formation académique et activités d'enseignement</p>
+        <section class="page-title parcours-head">
+            <div>
+                <h1>Mon parcours</h1>
+                <p class="subtitle">Formation, agrégation et enseignement à l'Université de Tours</p>
+            </div>
+            <a href="pdf/CV.pdf" class="button button-secondary" target="_blank" rel="noopener">Télécharger mon CV</a>
         </section>
 
-        <!-- Section Formation -->
-        <section class="timeline-section">
-            <h2>Formation</h2>
-            <div class="timeline-item">
-                <span class="year">2026 — Présent</span>
-                <div class="content">
-                    <h3>Doctorat en Mathématiques</h3>
-                    <p class="institution">Université de Tours — Laboratoire de Mathématiques et Physique Théorique</p>
-                    <p>Sujet de thèse : Comportement asympototique des modèles germes-grain dynamiques avec interaction.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <span class="year">2025 — 2026</span>
-                <div class="content">
-                    <h3>Agrégation Externe de Mathématiques</h3>
-                    <p>Lauréat de l'Agrégation, rang 69.<p>
-                </div>
-            </div>
-            
-            <div class="timeline-item">
-                <span class="year">2024— 2026</span>
-                <div class="content">
-                    <h3>Master de Mathématiques</h3>
-                    <p class="institution">Université de Tours, 37000</p>
-                    <p>• M1 <em>(Très bien)</em> : Algèbre, Arithmétiques, Analyse Complexe, Analyse Fonctionnelle, Probabilités et Analyse Numérique.</p>
-                    <p>• M2 <em>(Très bien)</em> : option préparation à l’agrégation,</p>
-                    <p>• Mémoire <em>(M2)</em> : « Limites d’échelle des champs de type shot noise associés à un processus ponctuel de Poisson homogène »</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <span class="year">2021— 2024</span>
-                <div class="content">
-                    <h3>Licence de Mathématiques</h3>
-                    <p class="institution">Université de Tours, 37000</p>
-                    <p>• Mention Très Bien.</p>
-                    <p>• L2 et L3 : Topologie, Intégration, Groupes et Anneaux, Probabilité et Statistiques, Algèbre, Calcul Différentiel, Analyse, Géométrie, Arithmétiques, Probabilité, Modélisation et Programmation.</p>
-                    <p>• L1 : L.A.S. Mathématiques (semestre 1) et Algèbre, Analyse, Informatiques (semestre 2).</p>
-                </div>
-            </div>
+        <section class="key-facts" aria-label="En bref">
+            <div class="key-fact"><span class="key-fact-label">Aujourd'hui</span><span class="key-fact-value">Doctorant à l'IDP</span></div>
+            <div class="key-fact"><span class="key-fact-label">Agrégation externe 2026</span><span class="key-fact-value key-fact-accent">Rang 69</span></div>
+            <div class="key-fact"><span class="key-fact-label">Enseignement</span><span class="key-fact-value">TD et TP en licence</span></div>
         </section>
-            
 
-        <!-- Section Enseignement -->
-        <section class="timeline-section">
-            <h2>Enseignement</h2>
-            <div class="timeline-item">
-                <span class="year">2026 — 2027</span>
-                <div class="content">
-                    <h3>Chargé de Travaux Dirigés et Pratiques</h3>
-                    <p class="institution">Université de Tours</p>
-                    <p>Travaux pratiques en programmation en deuxième année de licence de Mathématiques.</p>
-                    <p>Travaux dirigés en Analyse 2 en première année de licence de Mathématiques.</p>
+        <div class="tabs" role="tablist" aria-label="Parties du parcours">
+            <button type="button" class="tab active" role="tab" id="tab-formation" aria-controls="formation" aria-selected="true">Formation</button>
+            <button type="button" class="tab" role="tab" id="tab-enseignement" aria-controls="enseignement" aria-selected="false">Enseignement</button>
+        </div>
+
+        <!-- Onglet Formation : frise chronologique -->
+        <section class="tab-panel" id="formation" role="tabpanel" aria-labelledby="tab-formation">
+            <h2 class="tab-panel-title">Formation</h2>
+            <ol class="timeline">
+                <li class="timeline-step current">
+                    <div class="step-card">
+                        <div class="step-head">
+                            <h3>Doctorat en mathématiques</h3>
+                            <span class="step-date">2026 — aujourd'hui</span>
+                        </div>
+                        <p class="step-place">Institut Denis Poisson, Université de Tours</p>
+                        <p>Thèse : <a href="these.html"><em>Comportements asymptotiques de modèles germes-grains dynamiques avec interactions</em></a>, sous la direction d'Hermine Biermé et Olivier Durieu.</p>
+                    </div>
+                </li>
+
+                <li class="timeline-step">
+                    <div class="step-card">
+                        <div class="step-head">
+                            <h3>Agrégation externe de mathématiques</h3>
+                            <span class="step-date">2025 — 2026</span>
+                        </div>
+                        <p>Lauréat, <strong>rang 69</strong>. <a href="agregation.html" class="step-link">Mes plans et développements &rarr;</a></p>
+                    </div>
+                </li>
+
+                <li class="timeline-step">
+                    <div class="step-card">
+                        <div class="step-head">
+                            <h3>Master de mathématiques</h3>
+                            <span class="step-date">2024 — 2026</span>
+                        </div>
+                        <p class="step-place">Université de Tours</p>
+                        <div class="step-row">
+                            <strong class="step-level">M1</strong>
+                            <span class="mention">Très bien</span>
+                            <ul class="course-list"><li>Algèbre</li><li>Arithmétique</li><li>Analyse complexe</li><li>Analyse fonctionnelle</li><li>Probabilités</li><li>Analyse numérique</li></ul>
+                        </div>
+                        <div class="step-row">
+                            <strong class="step-level">M2</strong>
+                            <span class="mention">Très bien</span>
+                            <span>Option préparation à l'agrégation</span>
+                        </div>
+                        <p class="step-note">Mémoire : <a href="memoireM2.html">Limites d'échelle des champs de type shot-noise associés à un processus ponctuel de Poisson homogène</a></p>
+                    </div>
+                </li>
+
+                <li class="timeline-step">
+                    <div class="step-card">
+                        <div class="step-head">
+                            <h3>Licence de mathématiques</h3>
+                            <span class="step-date">2021 — 2024</span>
+                        </div>
+                        <p class="step-place">Université de Tours · mention Très bien</p>
+                        <div class="step-row">
+                            <strong class="step-level">L2–L3</strong>
+                            <ul class="course-list"><li>Topologie</li><li>Intégration</li><li>Groupes et anneaux</li><li>Probabilités et statistiques</li><li>Algèbre</li><li>Calcul différentiel</li><li>Analyse</li><li>Géométrie</li><li>Arithmétique</li><li>Modélisation et programmation</li></ul>
+                        </div>
+                        <div class="step-row">
+                            <strong class="step-level">L1</strong>
+                            <span>L.A.S. Mathématiques (semestre 1), puis algèbre, analyse et informatique (semestre 2)</span>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Onglet Enseignement -->
+        <section class="tab-panel" id="enseignement" role="tabpanel" aria-labelledby="tab-enseignement">
+            <h2 class="tab-panel-title">Enseignement</h2>
+            <div class="teaching-grid">
+                <div class="teaching-card">
+                    <span class="teaching-meta">TD · L1 mathématiques · 2026–2027</span>
+                    <h3>Analyse 2</h3>
+                    <p>Travaux dirigés, Université de Tours.</p>
+                </div>
+                <div class="teaching-card">
+                    <span class="teaching-meta">TP · L2 mathématiques · 2026–2027</span>
+                    <h3>Programmation</h3>
+                    <p>Travaux pratiques, Université de Tours.</p>
                 </div>
             </div>
         </section>
     </main>
 
+    <script>
+    /* Onglets Formation / Enseignement (sans script, les deux parties restent affichées) */
+    (function () {
+        var tabs = document.querySelectorAll('.tab');
+        var panels = document.querySelectorAll('.tab-panel');
+        document.body.classList.add('tabs-ready');
+
+        function show(id, focus) {
+            tabs.forEach(function (t) {
+                var on = t.getAttribute('aria-controls') === id;
+                t.classList.toggle('active', on);
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                if (on && focus) t.focus();
+            });
+            panels.forEach(function (p) { p.hidden = (p.id !== id); });
+        }
+
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () {
+                var id = t.getAttribute('aria-controls');
+                show(id);
+                history.replaceState(null, '', '#' + id);
+            });
+            t.addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+                show(next.getAttribute('aria-controls'), true);
+            });
+        });
+
+        show(location.hash === '#enseignement' ? 'enseignement' : 'formation');
+    })();
+    </script>
+
     <footer>
         <div class="container">
-            <p>&copy; 2026 - Lilian THÉBAUD | Hébergé sur GitHub Pages</p>
+            <p>&copy; 2026 Lilian Thébaud · Hébergé sur GitHub Pages</p>
         </div>
     </footer>
 
