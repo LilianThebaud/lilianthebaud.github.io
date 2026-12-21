@@ -4,75 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lilian THÉBAUD - Doctorant en Mathématiques</title>
+    <meta name="description" content="Page personnelle de Lilian Thébaud, doctorant en mathématiques à l'Institut Denis Poisson (Université de Tours) : processus ponctuels de Poisson, géométrie stochastique, théorèmes limites.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F1512" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Lilian Thébaud">
+    <meta property="og:title" content="Lilian THÉBAUD - Doctorant en Mathématiques">
+    <meta property="og:description" content="Page personnelle de Lilian Thébaud, doctorant en mathématiques à l'Institut Denis Poisson (Université de Tours) : processus ponctuels de Poisson, géométrie stochastique, théorèmes limites.">
+    <meta property="og:url" content="https://lilianthebaud.github.io/">
+    <meta property="og:image" content="https://lilianthebaud.github.io/photo/apercu-partage.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Lilian Thébaud, doctorant en mathématiques">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="style_css/fonts.css">
     <link rel="stylesheet" href="style_css/style.css">
-    <link rel="stylesheet" href="style_css/style_parcours.css">
     <link rel="canonical" href="https://lilianthebaud.github.io/" />
-    <!-- Support de LaTeX dans le navigateur via MathJax -->
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
     <header>
         <nav class="container">
-            <div class="logo"><a href="index.html">Lilian THÉBAUD</a></div>
-            
-            <!-- Case à cocher masquée et bouton hamburger -->
+            <div class="logo"><a href="index.html"><span class="logo-badge" aria-hidden="true">LT</span>Lilian Thébaud</a></div>
+
+            <!-- Case à cocher masquée et bouton du menu mobile -->
             <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="menu-btn">&#9776;</label>
-    
+            <label for="menu-toggle" class="menu-btn" aria-label="Ouvrir le menu">&#9776;</label>
+
             <ul class="nav-links">
-                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
                 <li><a href="parcours.html">Mon parcours</a></li>
                 <li><a href="recherche.html">Recherche</a></li>
-                <li><a href="construction.html">Agrégation</a></li>
+                <li><a href="agregation.html">Agrégation</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="container">
-         <section class="hero-profile">
-            <div class="profile-photo">
-                <img src="photo/profile.jpg" alt="Photo de profil">
+        <section class="home-hero">
+            <div class="home-hero-text">
+                <span class="home-badge">Institut Denis Poisson · Université de Tours</span>
+                <h1>Lilian Thébaud</h1>
+                <p class="home-role">Doctorant en mathématiques</p>
+                <p class="home-intro">Mes travaux portent sur les processus ponctuels de Poisson, la géométrie stochastique et les théorèmes limites. J'enseigne aussi à l'Université de Tours.</p>
+                <div class="home-actions">
+                    <a href="recherche.html" class="button button-primary">Mes recherches</a>
+                    <a href="pdf/CV.pdf" class="button button-secondary" target="_blank" rel="noopener">Télécharger mon CV</a>
+                </div>
             </div>
-            <div class="profile-text">
-                <h1>Lilian THÉBAUD</h1>
-                <p class="subtitle">Doctorant en Mathématiques</p>
-                <p class="institution">IDP - Institut Denis Poisson — Université de Tours</p>
-                <p>
-                    Bienvenue sur ma page personnelle. Je suis doctorant en mathématiques à l'université de Tours. 
-                    Mes travaux de recherche portent sur les processus ponctuels de Poisson, la géométrie stochastique et les théorèmes limites.
-                </p>
+            <div class="home-photo">
+                <img src="photo/profile.jpg" alt="Photo de Lilian Thébaud" width="300" height="300">
             </div>
         </section>
 
         <section class="card-grid">
-            <div class="card">
-                <h2>Mon parcours</h2>
-                <p>Découvrez mon cursus académique, ma formation, mon expérience d'enseignement et mes diplômes.</p>
-                <a href="parcours.html" class="btn">En savoir plus &rarr;</a>
-            </div>
-        
-            <div class="card">
+            <a href="recherche.html" class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#2E6F40" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="9" r="5"/><circle cx="15" cy="14" r="6"/><circle cx="18" cy="6" r="2"/></svg>
                 <h2>Recherche</h2>
-                <p>Découvrez mes travaux, preprints et publications récentes autour des champs de shot-noise, modèles germes grain, etc.</p>
-                <a href="recherche.html" class="btn">En savoir plus &rarr;</a>
-            </div>
-        
-            <div class="card">
-                <h2>Agrégation de Mathématiques</h2>
-                <p>Retrouvez mes plans de leçons, développements et notes de révision pour l'Agrégation externe.</p>
-                <a href="agregation.html" class="btn">Voir les ressources &rarr;</a>
-            </div>
+                <p>Thèse sur les modèles germes-grains dynamiques et mémoire de M2 sur les champs shot-noise.</p>
+                <span class="btn">Découvrir &rarr;</span>
+            </a>
+            <a href="agregation.html" class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#2E6F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/></svg>
+                <h2>Agrégation</h2>
+                <p>Plans de leçons, développements et bibliographie, avec recherche intégrée.</p>
+                <span class="btn">Voir les ressources &rarr;</span>
+            </a>
+            <a href="parcours.html" class="card">
+                <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="#2E6F40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>
+                <h2>Parcours</h2>
+                <p>Formation, agrégation et enseignement à l'Université de Tours.</p>
+                <span class="btn">En savoir plus &rarr;</span>
+            </a>
         </section>
-
     </main>
 
     
     <footer>
         <div class="container">
-            <p>&copy; 2026 - Lilian THÉBAUD | Hébergé sur GitHub Pages</p>
+            <p>&copy; 2026 Lilian Thébaud · Hébergé sur GitHub Pages</p>
         </div>
     </footer>
 
