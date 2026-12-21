@@ -29,6 +29,10 @@
     <link rel="stylesheet" href="style_css/style_memoire.css">
     
     <!-- MathJax pour les formules LaTeX -->
+    <script>
+        /* Formules à la même taille que le texte (sinon MathJax les grossit pour suivre la police Inter) */
+        window.MathJax = { chtml: { matchFontHeight: false, scale: 1.2 } };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
@@ -63,14 +67,22 @@
             <div class="memo-meta">
                 <p><strong>Auteur :</strong> Lilian Thébaud</p>
                 <p><strong>Encadrement :</strong> Hermine Biermé &amp; Olivier Durieu</p>
-                <p><strong>Thèse :</strong> Institut Denis Poisson, Université de Tours, depuis 2026</p>
+                <p><strong>Laboratoire :</strong> Institut Denis Poisson, Université de Tours</p>
+                <p><strong>École doctorale :</strong> MIPTIS</p>
+                <p><strong>Début :</strong> 2026</p>
             </div>
         </div>
 
         <!-- Résumé -->
         <div class="memo-box">
             <h2>Résumé du projet</h2>
-            <p class="memo-placeholder">Résumé à venir.</p>
+            <p>
+                La thèse cherche à établir une théorie asymptotique pour des modèles germes-grains dont les germes ne sont plus seulement poissonniens et évoluent au cours du temps. Il s'agit de comprendre comment les interactions spatiales entre germes et la dynamique des grains (apparition, disparition, croissance) modifient les limites d'échelle et les champs limites obtenus dans le cas poissonnien statique.
+            </p>
+            <p>
+                Trois questions guident le travail : l'universalité des limites gaussiennes, stables ou de type intégrale de Poisson en présence d'interactions locales ; l'effet de la dynamique sur les régimes de renormalisation ; les propriétés de dépendance des champs limites spatio-temporels.
+            </p>
+            <p><a href="https://theses.fr/s437131" class="back-btn" target="_blank" rel="noopener">Fiche complète sur theses.fr ↗</a></p>
         </div>
 
         <!-- Résultats -->

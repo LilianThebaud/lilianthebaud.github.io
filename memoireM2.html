@@ -29,6 +29,10 @@
     <link rel="stylesheet" href="style_css/style_memoire.css">
     
     <!-- MathJax pour les formules LaTeX -->
+    <script>
+        /* Formules à la même taille que le texte (sinon MathJax les grossit pour suivre la police Inter) */
+        window.MathJax = { chtml: { matchFontHeight: false, scale: 1.2 } };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
