@@ -22,6 +22,9 @@
     --hover-bg: #FAFCFA;        /* Survol des lignes */
     --flash-bg: #E6F2E9;        /* Leçon mise en évidence */
     --shadow: rgba(23, 33, 27, 0.12);
+    --cov-mid: #8DBF9C;         /* Couverture : 1 développement */
+    --warn: #B45309;            /* Couverture : aucun développement */
+    --warn-soft: #FDF0E1;
     --radius: 16px;             /* Arrondi des cartes */
     --font-body: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     --font-title: 'Space Grotesk', 'Inter', system-ui, sans-serif;
@@ -49,6 +52,9 @@
         --hover-bg: #1A231F;
         --flash-bg: #22382B;
         --shadow: rgba(0, 0, 0, 0.45);
+        --cov-mid: #3F7A55;
+        --warn: #F2B35B;
+        --warn-soft: #33281A;
         color-scheme: dark;
     }
 }
@@ -111,6 +117,7 @@ nav {
 
 .logo a {
     display: flex;
+    white-space: nowrap;
     align-items: center;
     gap: 10px;
     font-family: var(--font-title);
@@ -140,6 +147,7 @@ nav {
 
 .nav-links a {
     display: block;
+    white-space: nowrap;
     padding: 8px 14px;
     border-radius: 999px;
     text-decoration: none;
@@ -157,6 +165,45 @@ nav {
 .nav-links a.active {
     background: var(--accent-soft);
     color: var(--accent-dark);
+}
+
+/* Bouton de langue FR / EN */
+.nav-links a.lang-switch {
+    margin-left: 6px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 7px 12px;
+}
+
+.nav-links a.lang-switch:hover {
+    border-color: var(--accent-color);
+    background: transparent;
+    color: var(--accent-color);
+}
+
+/* Titre original en français (pages anglaises) */
+.project-original {
+    font-style: italic;
+    color: var(--muted-color);
+    margin-top: -6px;
+}
+
+.memo-title-box .project-original {
+    margin: -8px 0 16px;
+}
+
+.lang-note {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted-color);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    padding: 1px 8px;
+    vertical-align: middle;
 }
 
 /* --------------------------------------------------------------------------
@@ -429,7 +476,7 @@ footer {
     display: none; /* Masqués sur grand écran */
 }
 
-@media (max-width: 768px) {
+@media (max-width: 920px) {
     .container {
         padding: 0 20px;
     }
@@ -490,6 +537,11 @@ footer {
     .nav-links a {
         padding: 12px 16px;
         font-size: 1.05rem;
+    }
+
+    .nav-links a.lang-switch {
+        display: inline-block;
+        margin: 10px 0 0 16px;
     }
 
     #menu-toggle:checked ~ .nav-links {

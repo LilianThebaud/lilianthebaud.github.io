@@ -27,6 +27,10 @@
     <link rel="stylesheet" href="style_css/style_agregation.css">
 
     <!-- MathJax : formules LaTeX dans les titres -->
+    <script>
+        /* Formules à la même taille que le texte (sinon MathJax les grossit pour suivre la police Inter) */
+        window.MathJax = { chtml: { matchFontHeight: false, scale: 1.2 } };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 
@@ -46,6 +50,7 @@
                 <li><a href="recherche.html">Recherche</a></li>
                 <li><a href="agregation.html" class="active" aria-current="page">Agrégation</a></li>
                 <li><a href="contact.html">Contact</a></li>
+                <li><a href="en/index.html" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a></li>
             </ul>
         </nav>
     </header>
@@ -53,7 +58,7 @@
     <main class="container">
         <section class="page-title">
             <h1>Agrégation externe de mathématiques</h1>
-            <p class="subtitle">Plans de leçons et développements (session 2026) fait durant l'année avec Thomas BOLT</p>
+            <p class="subtitle">Plans de leçons et développements (session 2026)</p>
         </section>
 
         <aside class="option-a">
@@ -71,6 +76,7 @@
                     <button type="button" class="seg-btn active" data-view="lessons" role="tab" aria-selected="true">Leçons</button>
                     <button type="button" class="seg-btn" data-view="devs" role="tab" aria-selected="false">Développements</button>
                     <button type="button" class="seg-btn" data-view="books" role="tab" aria-selected="false">Références</button>
+                    <button type="button" class="seg-btn" data-view="cov" role="tab" aria-selected="false">Couverture</button>
                 </div>
                 <div class="cat-filters" id="cat-filters">
                     <button type="button" class="chip-btn active" data-cat="all">Toutes</button>
@@ -820,6 +826,377 @@
             </ul>
         </div>
 
+        <!-- Vue : couverture des leçons -->
+        <div id="view-cov" hidden>
+            <p class="view-hint">État de chaque leçon : plan disponible et nombre de développements. Clique sur un numéro pour ouvrir la leçon.</p>
+<div class="cov-bar" role="img" aria-label="42 leçons complètes, 15 sans plan, 2 sans développement">
+  <span class="cov-seg cov-seg-ok" style="width:71.2%"></span><span class="cov-seg cov-seg-noplan" style="width:25.4%"></span><span class="cov-seg cov-seg-nodev" style="width:3.4%"></span>
+</div>
+<div class="cov-filters" role="group" aria-label="Filtrer par état">
+  <button type="button" class="cov-btn active" data-cov="all">Toutes <span>59</span></button>
+  <button type="button" class="cov-btn" data-cov="ok"><i class="cov-key cov-key-ok"></i>Plan et développements <span>42</span></button>
+  <button type="button" class="cov-btn" data-cov="noplan"><i class="cov-key cov-key-noplan"></i>Sans plan <span>15</span></button>
+  <button type="button" class="cov-btn" data-cov="nodev"><i class="cov-key cov-key-nodev"></i>Sans développement <span>2</span></button>
+</div>
+            <ul class="cov-list">
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="102 groupe des nombres complexes de module 1. racines de lunite. applications.">
+  <a class="cov-num" href="#l102" data-goto="102">102</a>
+  <span class="cov-title">Groupe des nombres complexes de module 1. Racines de l’unité. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="103 conjugaison dans un groupe. exemples de sous-groupes distingues et de groupes quotients. applications.">
+  <a class="cov-num" href="#l103" data-goto="103">103</a>
+  <span class="cov-title">Conjugaison dans un groupe. Exemples de sous-groupes distingués et de groupes quotients. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="105 groupe des permutations d&#x27;un ensemble fini. applications.">
+  <a class="cov-num" href="#l105" data-goto="105">105</a>
+  <span class="cov-title">Groupe des permutations d&#x27;un ensemble fini. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="106 groupe lineaire d&#x27;un espace vectoriel de dimension finie e, sous-groupes de gl e . applications.">
+  <a class="cov-num" href="#l106" data-goto="106">106</a>
+  <span class="cov-title">Groupe linéaire d&#x27;un espace vectoriel de dimension finie E, sous-groupes de GL(E). Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="108 exemples de parties generatrices d&#x27;un groupe. applications.">
+  <a class="cov-num" href="#l108" data-goto="108">108</a>
+  <span class="cov-title">Exemples de parties génératrices d&#x27;un groupe. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="120 anneaux z/nz. applications.">
+  <a class="cov-num" href="#l120" data-goto="120">120</a>
+  <span class="cov-title">Anneaux Z/nZ. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="121 nombres premiers. applications.">
+  <a class="cov-num" href="#l121" data-goto="121">121</a>
+  <span class="cov-title">Nombres premiers. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="122 anneaux principaux. exemples et applications.">
+  <a class="cov-num" href="#l122" data-goto="122">122</a>
+  <span class="cov-title">Anneaux principaux. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="125 extensions de corps. exemples et applications">
+  <a class="cov-num" href="#l125" data-goto="125">125</a>
+  <span class="cov-title">Extensions de corps. Exemples et applications</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="141 polynomes irreductibles a une indeterminee. corps de rupture. exemples et applications.">
+  <a class="cov-num" href="#l141" data-goto="141">141</a>
+  <span class="cov-title">Polynômes irréductibles à une indéterminée. Corps de rupture. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="142 pgcd et ppcm, algorithmes de calcul. applications.">
+  <a class="cov-num" href="#l142" data-goto="142">142</a>
+  <span class="cov-title">PGCD et PPCM, algorithmes de calcul. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="148 dimension d&#x27;un espace vectoriel on se limitera au cas de la dimension finie . rang. exemples et applications.">
+  <a class="cov-num" href="#l148" data-goto="148">148</a>
+  <span class="cov-title">Dimension d&#x27;un espace vectoriel (on se limitera au cas de la dimension finie). Rang. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="149 determinant. exemples et applications.">
+  <a class="cov-num" href="#l149" data-goto="149">149</a>
+  <span class="cov-title">Déterminant. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="150 polynomes d&#x27;endomorphisme en dimension finie. reduction d&#x27;un endomorphisme en dimension finie. applications.">
+  <a class="cov-num" href="#l150" data-goto="150">150</a>
+  <span class="cov-title">Polynômes d&#x27;endomorphisme en dimension finie. Réduction d&#x27;un endomorphisme en dimension finie. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="151 sous-espaces stables par un endomorphisme ou une famille d&#x27;endomorphismes d&#x27;un espace vectoriel de dimension finie. applications.">
+  <a class="cov-num" href="#l151" data-goto="151">151</a>
+  <span class="cov-title">Sous-espaces stables par un endomorphisme ou une famille d&#x27;endomorphismes d&#x27;un espace vectoriel de dimension finie. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="152 endomorphismes diagonalisables en dimension finie">
+  <a class="cov-num" href="#l152" data-goto="152">152</a>
+  <span class="cov-title">Endomorphismes diagonalisables en dimension finie</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">3 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="153 valeurs propres, vecteurs propres. calculs exacts ou approches d&#x27;elements propres. applications.">
+  <a class="cov-num" href="#l153" data-goto="153">153</a>
+  <span class="cov-title">Valeurs propres, vecteurs propres. Calculs exacts ou approchés d&#x27;éléments propres. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="155 exponentielle de matrices. applications.">
+  <a class="cov-num" href="#l155" data-goto="155">155</a>
+  <span class="cov-title">Exponentielle de matrices. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="156 endomorphismes trigonalisables. endomorphismes nilpotents.">
+  <a class="cov-num" href="#l156" data-goto="156">156</a>
+  <span class="cov-title">Endomorphismes trigonalisables. Endomorphismes nilpotents.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="157 matrices symetriques reelles, matrices hermitiennes.">
+  <a class="cov-num" href="#l157" data-goto="157">157</a>
+  <span class="cov-title">Matrices symétriques réelles, matrices hermitiennes.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="158 endomorphismes remarquables d&#x27;un espace vectoriel euclidien de dimension finie .">
+  <a class="cov-num" href="#l158" data-goto="158">158</a>
+  <span class="cov-title">Endomorphismes remarquables d&#x27;un espace vectoriel euclidien (de dimension finie).</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="159 formes lineaires et dualite en dimension finie. exemples et applications.">
+  <a class="cov-num" href="#l159" data-goto="159">159</a>
+  <span class="cov-title">Formes linéaires et dualité en dimension finie. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-nodev" data-cat="algebre" data-cov="nodev" data-search="162 systemes d&#x27;equations lineaires ; operations elementaires, aspects algorithmiques et consequences theoriques.">
+  <a class="cov-num" href="#l162" data-goto="162">162</a>
+  <span class="cov-title">Systèmes d&#x27;équations linéaires ; opérations élémentaires, aspects algorithmiques et conséquences théoriques.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"></span><span class="cov-label">aucun dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="170 formes quadratiques sur un espace vectoriel de dimension finie. orthogonalite. applications.">
+  <a class="cov-num" href="#l170" data-goto="170">170</a>
+  <span class="cov-title">Formes quadratiques sur un espace vectoriel de dimension finie. Orthogonalité. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="algebre" data-cov="noplan" data-search="171 formes quadratiques reelles. coniques. exemples et applications.">
+  <a class="cov-num" href="#l171" data-goto="171">171</a>
+  <span class="cov-title">Formes quadratiques réelles. Coniques. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="181 convexite dans rn. applications en algebre et en geometrie.">
+  <a class="cov-num" href="#l181" data-goto="181">181</a>
+  <span class="cov-title">Convexité dans Rn. Applications en algèbre et en géométrie.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="algebre" data-cov="ok" data-search="190 methodes combinatoires, problemes de denombrement.">
+  <a class="cov-num" href="#l190" data-goto="190">190</a>
+  <span class="cov-title">Méthodes combinatoires, problèmes de dénombrement.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="201 espaces de fonctions. exemples et applications.">
+  <a class="cov-num" href="#l201" data-goto="201">201</a>
+  <span class="cov-title">Espaces de fonctions. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="203 utilisation de la notion de compacite.">
+  <a class="cov-num" href="#l203" data-goto="203">203</a>
+  <span class="cov-title">Utilisation de la notion de compacité.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="205 espaces complets. exemples et applications.">
+  <a class="cov-num" href="#l205" data-goto="205">205</a>
+  <span class="cov-title">Espaces complets. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="206 exemples d&#x27;utilisation de la notion de dimension finie en analyse.">
+  <a class="cov-num" href="#l206" data-goto="206">206</a>
+  <span class="cov-title">Exemples d&#x27;utilisation de la notion de dimension finie en analyse.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="208 espaces vectoriels normes, applications lineaires continues. exemples.">
+  <a class="cov-num" href="#l208" data-goto="208">208</a>
+  <span class="cov-title">Espaces vectoriels normés, applications linéaires continues. Exemples.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="209 approximation d&#x27;une fonction par des fonctions regulieres. exemples d&#x27;applications.">
+  <a class="cov-num" href="#l209" data-goto="209">209</a>
+  <span class="cov-title">Approximation d&#x27;une fonction par des fonctions régulières. Exemples d&#x27;applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="213 espaces de hilbert. exemples d&#x27;applications.">
+  <a class="cov-num" href="#l213" data-goto="213">213</a>
+  <span class="cov-title">Espaces de Hilbert. Exemples d&#x27;applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="215 applications differentiables definies sur un ouvert de rn. exemples et applications.">
+  <a class="cov-num" href="#l215" data-goto="215">215</a>
+  <span class="cov-title">Applications différentiables définies sur un ouvert de Rn. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="218 formules de taylor. exemples et applications.">
+  <a class="cov-num" href="#l218" data-goto="218">218</a>
+  <span class="cov-title">Formules de Taylor. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="219 extremums : existence, caracterisation, recherche. exemples et applications.">
+  <a class="cov-num" href="#l219" data-goto="219">219</a>
+  <span class="cov-title">Extremums : existence, caractérisation, recherche. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-nodev" data-cat="analyse" data-cov="nodev" data-search="220 illustrer par des exemples la theorie des equations differentielles ordinaires.">
+  <a class="cov-num" href="#l220" data-goto="220">220</a>
+  <span class="cov-title">Illustrer par des exemples la théorie des équations différentielles ordinaires.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"></span><span class="cov-label">aucun dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="221 equations differentielles lineaires. systemes d&#x27;equations differentielles lineaires. exemples et applications.">
+  <a class="cov-num" href="#l221" data-goto="221">221</a>
+  <span class="cov-title">Équations différentielles linéaires. Systèmes d&#x27;équations différentielles linéaires. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="223 suites reelles et complexes. convergence, valeurs d&#x27;adherence. exemples et applications">
+  <a class="cov-num" href="#l223" data-goto="223">223</a>
+  <span class="cov-title">Suites réelles et complexes. Convergence, valeurs d&#x27;adhérence. Exemples et applications</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="224 exemples de developpements asymptotiques de suites et de fonctions.">
+  <a class="cov-num" href="#l224" data-goto="224">224</a>
+  <span class="cov-title">Exemples de développements asymptotiques de suites et de fonctions.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="226 suites vectorielles et reelles definies par une relation de recurrence un+1=f un . exemples. applications a la resolution approchee d&#x27;equations.">
+  <a class="cov-num" href="#l226" data-goto="226">226</a>
+  <span class="cov-title">Suites vectorielles et réelles définies par une relation de récurrence un+1=f(un). Exemples. Applications à la résolution approchée d&#x27;équations.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">3 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="228 continuite, derivabilite des fonctions reelles d&#x27;une variable reelle. exemples et applications.">
+  <a class="cov-num" href="#l228" data-goto="228">228</a>
+  <span class="cov-title">Continuité, dérivabilité des fonctions réelles d&#x27;une variable réelle. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="229 fonctions monotones. fonctions convexes. exemples et applications.">
+  <a class="cov-num" href="#l229" data-goto="229">229</a>
+  <span class="cov-title">Fonctions monotones. Fonctions convexes. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="230 series de nombres reels et complexes. comportement des restes ou des sommes partielles des series numeriques. exemples.">
+  <a class="cov-num" href="#l230" data-goto="230">230</a>
+  <span class="cov-title">Séries de nombres réels et complexes. Comportement des restes ou des sommes partielles des séries numériques. Exemples.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="234 fonctions et espaces de fonctions lebesgue-integrables.">
+  <a class="cov-num" href="#l234" data-goto="234">234</a>
+  <span class="cov-title">Fonctions et espaces de fonctions Lebesgue-intégrables.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="235 problemes d&#x27;interversion de symboles en analyse.">
+  <a class="cov-num" href="#l235" data-goto="235">235</a>
+  <span class="cov-title">Problèmes d&#x27;interversion de symboles en analyse.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="236 illustrer par des exemples quelques methodes de calcul d&#x27;integrales de fonctions d&#x27;une ou plusieurs variables.">
+  <a class="cov-num" href="#l236" data-goto="236">236</a>
+  <span class="cov-title">Illustrer par des exemples quelques méthodes de calcul d&#x27;intégrales de fonctions d&#x27;une ou plusieurs variables.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="239 fonctions definies par une integrale dependant d&#x27;un parametre. exemples et applications.">
+  <a class="cov-num" href="#l239" data-goto="239">239</a>
+  <span class="cov-title">Fonctions définies par une intégrale dépendant d&#x27;un paramètre. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="241 suites et series de fonctions. exemples et contre-exemples">
+  <a class="cov-num" href="#l241" data-goto="241">241</a>
+  <span class="cov-title">Suites et séries de fonctions. Exemples et contre-exemples</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="243 series entieres, proprietes de la somme. exemples et applications.">
+  <a class="cov-num" href="#l243" data-goto="243">243</a>
+  <span class="cov-title">Séries entières, propriétés de la somme. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="245 fonctions holomorphes et meromorphes sur un ouvert de c. exemples et applications.">
+  <a class="cov-num" href="#l245" data-goto="245">245</a>
+  <span class="cov-title">Fonctions holomorphes et méromorphes sur un ouvert de C. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-noplan" data-cat="analyse" data-cov="noplan" data-search="246 series de fourier. exemples et applications.">
+  <a class="cov-num" href="#l246" data-goto="246">246</a>
+  <span class="cov-title">Séries de Fourier. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan cov-plan-none">sans plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="250 transformation de fourier. applications.">
+  <a class="cov-num" href="#l250" data-goto="250">250</a>
+  <span class="cov-title">Transformation de Fourier. Applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="253 utilisation de la notion de convexite en analyse.">
+  <a class="cov-num" href="#l253" data-goto="253">253</a>
+  <span class="cov-title">Utilisation de la notion de convexité en analyse.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="261 loi d&#x27;une variable aleatoire : caracterisations, exemples, applications.">
+  <a class="cov-num" href="#l261" data-goto="261">261</a>
+  <span class="cov-title">Loi d&#x27;une variable aléatoire : caractérisations, exemples, applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="262 convergences d&#x27;une suite de variables aleatoires. theoremes limite. exemples et applications.">
+  <a class="cov-num" href="#l262" data-goto="262">262</a>
+  <span class="cov-title">Convergences d&#x27;une suite de variables aléatoires. Théorèmes limite. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="264 variables aleatoires discretes. exemples et applications.">
+  <a class="cov-num" href="#l264" data-goto="264">264</a>
+  <span class="cov-title">Variables aléatoires discrètes. Exemples et applications.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+<li class="cov cov-ok" data-cat="analyse" data-cov="ok" data-search="266 utilisation de la notion d&#x27;independance en probabilites.">
+  <a class="cov-num" href="#l266" data-goto="266">266</a>
+  <span class="cov-title">Utilisation de la notion d&#x27;indépendance en probabilités.</span>
+  <span class="cov-count"><span class="cov-dots" aria-hidden="true"><span class="cov-dot"></span><span class="cov-dot"></span></span><span class="cov-label">2 dév.</span></span>
+  <span class="cov-plan" title="Plan disponible">Plan</span>
+</li>
+
+            </ul>
+        </div>
+
         <!-- Vue : bibliographie -->
         <div id="view-books" hidden>
             <p class="view-hint">Les ouvrages utilisés, avec les leçons et développements où ils servent. Références relevées sur <a href="https://www.agreg-maths.fr/users/67916" target="_blank" rel="noopener">mon profil agreg-maths.fr</a>.</p>
@@ -1011,11 +1388,12 @@
 
     <script>
     (function () {
-        var view = 'lessons', cat = 'all';
+        var view = 'lessons', cat = 'all', cov = 'all';
         var search = document.getElementById('search');
         var vLessons = document.getElementById('view-lessons');
         var vDevs = document.getElementById('view-devs');
         var vBooks = document.getElementById('view-books');
+        var vCov = document.getElementById('view-cov');
         var catBox = document.getElementById('cat-filters');
         var count = document.getElementById('result-count');
         var empty = document.getElementById('empty');
@@ -1046,6 +1424,15 @@
                     n += k;
                 });
                 count.textContent = n + (n > 1 ? ' leçons' : ' leçon');
+            } else if (view === 'cov') {
+                document.querySelectorAll('.cov').forEach(function (li) {
+                    var ok = (cat === 'all' || li.getAttribute('data-cat') === cat)
+                        && (cov === 'all' || li.getAttribute('data-cov') === cov)
+                        && match(li);
+                    li.hidden = !ok;
+                    if (ok) n++;
+                });
+                count.textContent = n + (n > 1 ? ' leçons' : ' leçon');
             } else {
                 var sel = (view === 'devs') ? '.dev' : '.book';
                 document.querySelectorAll(sel).forEach(function (li) {
@@ -1065,7 +1452,8 @@
             vLessons.hidden = (v !== 'lessons');
             vDevs.hidden = (v !== 'devs');
             vBooks.hidden = (v !== 'books');
-            catBox.hidden = (v !== 'lessons');
+            vCov.hidden = (v !== 'cov');
+            catBox.hidden = (v !== 'lessons' && v !== 'cov');
             document.querySelectorAll('.seg-btn').forEach(function (b) {
                 var on = b.getAttribute('data-view') === v;
                 b.classList.toggle('active', on);
@@ -1101,7 +1489,14 @@
                 apply();
             });
         });
-        document.querySelectorAll('.lesson-chip').forEach(function (a) {
+        document.querySelectorAll('.cov-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+                cov = b.getAttribute('data-cov');
+                document.querySelectorAll('.cov-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+                apply();
+            });
+        });
+        document.querySelectorAll('.lesson-chip, .cov-num').forEach(function (a) {
             a.addEventListener('click', function (e) {
                 e.preventDefault();
                 goToLesson(a.getAttribute('data-goto'));
